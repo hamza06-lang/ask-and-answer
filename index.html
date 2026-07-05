@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الأسئلة الثقافية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- الشاشة الرئيسية -->
+    <div id="homeScreen" class="screen">
+        <div class="home-container">
+            <h1>لعبة التحدي والأسئلة</h1>
+            <div class="input-group">
+                <label>اسم الفريق الأول:</label>
+                <input type="text" id="team1NameInput" value="الفريق الأول">
+            </div>
+            <div class="input-group">
+                <label>اسم الفريق الثاني:</label>
+                <input type="text" id="team2NameInput" value="الفريق الثاني">
+            </div>
+            <div class="home-buttons">
+                <button id="startGameBtn" class="btn btn-primary">ابدأ اللعبة 🎮</button>
+                <button id="homeSettingsBtn" class="btn btn-secondary">الإعدادات ⚙️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة اللعبة الرئيسية -->
+    <div id="gameScreen" class="screen hidden">
+        <div class="game-header">
+            <div class="team-panel team-1">
+                <h3 id="team1NameLabel">الفريق الأول</h3>
+                <input type="number" id="team1Score" value="0" class="score-input">
+                <div class="lifelines">
+                    <button id="team1SilenceBtn" class="lifeline-btn">🤫 إسكات</button>
+                    <button id="team1DoubleBtn" class="lifeline-btn">✖️2 مضاعفة</button>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <div class="main-timer">⏱️ <span id="timerValue">30 ث</span></div>
+                <div class="control-buttons">
+                    <button id="settingsBtn" class="btn btn-sm">⚙️</button>
+                    <button id="resetScoresBtn" class="btn btn-sm">صفر النقاط</button>
+                    <button id="restartBtn" class="btn btn-sm">إعادة لعبة جديدة</button>
+                    <button id="endGameBtn" class="btn btn-danger btn-sm">إنهاء اللعبة</button>
+                </div>
+            </div>
+
+            <div class="team-panel team-2">
+                <h3 id="team2NameLabel">الفريق الثاني</h3>
+                <input type="number" id="team2Score" value="0" class="score-input">
+                <div class="lifelines">
+                    <button id="team2SilenceBtn" class="lifeline-btn">🤫 إسكات</button>
+                    <button id="team2DoubleBtn" class="lifeline-btn">✖️2 مضاعفة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوحة الأسئلة Grid -->
+        <div id="gameBoard" class="board"></div>
+    </div>
+
+    <!-- نافذة السؤال المنبثقة (Modal) -->
+    <div id="questionModal" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeModalBtn" class="close-btn">&times;</button>
+            
+            <div class="modal-header-info">
+                <span id="modalCategory" class="badge">الفئة</span>
+                <span id="modalPoints" class="badge badge-points">0 نقطة</span>
+                <span id="modalDifficulty" class="badge badge-diff">سهل</span>
+            </div>
+
+            <div id="modalTimer" class="modal-timer">30 ث</div>
+
+            <div class="question-body">
+                <p id="modalQuestion" class="question-text">جاري تحميل السؤال...</p>
+                <img id="modalImage" class="modal-media" src="images" alt="صورة السؤال">
+                <button id="audioControlBtn" class="btn btn-secondary hidden">▶️ تشغيل الصوت</button>
+            </div>
+
+            <!-- أزرار وسائل المساعدة الخاصة بالوقت المدمجة داخل المودال لحل المشكلة -->
+            <div class="modal-lifelines-container">
+                <button id="modalTeam1TimeBtn" class="modal-time-btn t1-time">+15 ث لـ (فريق 1)</button>
+                <button id="modalTeam2TimeBtn" class="modal-time-btn t2-time">+15 ث لـ (فريق 2)</button>
+            </div>
+
+            <div class="modal-footer-controls">
+                <button id="showAnswerBtn" class="btn btn-primary btn-block">إظهار الإجابة 👁️</button>
+                
+                <div id="answerBox" class="answer-box hidden">
+                    <h3>الإجابة الصحيحة:</h3>
+                    <p id="modalAnswer"></p>
+                    <div class="action-buttons">
+                        <button id="correctTeam1Btn" class="btn btn-success">صح للفريق 1</button>
+                        <button id="correctTeam2Btn" class="btn btn-success">صح للفريق 2</button>
+                        <button id="wrongModalBtn" class="btn btn-danger">خطأ للجميع</button>
+                        <button id="cancelBtn" class="btn btn-secondary">إلغاء</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإعدادات -->
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content settings-content">
+            <button id="closeSettingsBtn" class="close-btn">&times;</button>
+            <h2>إعدادات اللعبة ⚙️</h2>
+            <div class="setting-item">
+                <label>وقت العداد الإفتراضي للسؤال:</label>
+                <input type="range" id="timerRange" min="10" max="90" step="5" value="30">
+                <span id="timerRangeValue">30 ثانية</span>
+            </div>
+            <div class="setting-item checkbox-item">
+                <label for="soundToggle">تفعيل المؤثرات الصوتية البسيطة:</label>
+                <input type="checkbox" id="soundToggle" checked>
+            </div>
+            <div class="settings-actions">
+                <button id="applySettingsBtn" class="btn btn-success">حفظ التعديلات</button>
+                <button id="resetGameBtn" class="btn btn-danger">إعادة ضبط المصنع للعبة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة الفوز والنهاية -->
+    <div id="celebrationOverlay" class="celebration-overlay hidden">
+        <div class="celebration-box">
+            <h1 id="celebrationTitle">انتهت اللعبة!</h1>
+            <p id="celebrationText">🏆 الفائز هو</p>
+            <button id="playAgainBtn" class="btn btn-primary">اللعب مجدداً 🔄</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
